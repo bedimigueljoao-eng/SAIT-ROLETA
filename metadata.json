@@ -1,0 +1,6 @@
+{
+  "name": "Roulette AI Pro",
+  "description": "Quantum-Inspired Hybrid Intelligence & Machine Learning Platform for European Roulette Analysis",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
