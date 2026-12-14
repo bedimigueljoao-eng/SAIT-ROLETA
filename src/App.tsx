@@ -27,26 +27,26 @@ import { SettingsView } from './components/SettingsView';
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [spins, setSpins] = useState<SpinRecord[]>(() => {
-    const saved = localStorage.getItem('roulette_ai_spins');
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem('roulette_ai_spins');
+      if (saved) {
         return JSON.parse(saved);
-      } catch (e) {
-        console.error(e);
       }
+    } catch (e) {
+      console.warn('LocalStorage unavailable:', e);
     }
     // Default initialize with 500 spins
     return INITIAL_500_SPINS.map((num, i) => getSpinDetails(num, Date.now() - (500 - i) * 1000, `spin_${i}`));
   });
 
   const [predictions, setPredictions] = useState<PredictionRecord[]>(() => {
-    const saved = localStorage.getItem('roulette_ai_preds');
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem('roulette_ai_preds');
+      if (saved) {
         return JSON.parse(saved);
-      } catch (e) {
-        console.error(e);
       }
+    } catch (e) {
+      console.warn('LocalStorage unavailable:', e);
     }
     return [];
   });
@@ -63,11 +63,19 @@ export default function App() {
 
   // Save to localStorage
   useEffect(() => {
-    localStorage.setItem('roulette_ai_spins', JSON.stringify(spins));
+    try {
+      localStorage.setItem('roulette_ai_spins', JSON.stringify(spins));
+    } catch (e) {
+      // ignore
+    }
   }, [spins]);
 
   useEffect(() => {
-    localStorage.setItem('roulette_ai_preds', JSON.stringify(predictions));
+    try {
+      localStorage.setItem('roulette_ai_preds', JSON.stringify(predictions));
+    } catch (e) {
+      // ignore
+    }
   }, [predictions]);
 
   // Core Engine Cycle: evaluate latest prediction against new spin, generate next prediction
